@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스달 자료실</title>
+<meta name="description" content="릴스달 릴스에서 소개한 내용을 따라 하기 쉽게 정리한 자료 모음">
+<meta property="og:title" content="릴스달 자료실"><meta property="og:description" content="릴스달 릴스에서 소개한 내용을 따라 하기 쉽게 정리한 자료 모음">
+<meta property="og:image" content="assets/img/otter-explain.webp">
+<link rel="icon" href="assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><a class="brand" href="index.html"><img src="assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></a>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap"><section class="hero"><img src="assets/img/otter-explain.webp" alt=""><div><h1>릴스달 자료실</h1><p>릴스에서 소개한 내용을 따라 하기 쉽게 정리해 뒀어요. 필요할 때 꺼내 보세요.</p></div></section>
+<div class="list"><a class="item" href="r/free-ai-video-tools/index.html"><div class="itop"><span class="cat">AI 툴</span><span class="date">2026년 12월 6일</span></div><div class="ititle">무료 AI 영상 툴, 4개만 기억하세요</div><div class="isum">구글 Flow·픽스버스·클링·런웨이 무료 한도를 한 장에 비교하고, 첫 영상까지 만들어봐요.</div></a><a class="item" href="r/claude-sheets/index.html"><div class="itop"><span class="cat">AI 사용법</span><span class="date">2026년 12월 5일</span></div><div class="ititle">릴스 기획표, 이제 말로 만들어요</div><div class="isum">클로드 시트로 1주 기획표, 성과 분석, 한 달 캘린더를 만드는 프롬프트 3개를 복사해서 바로 쓰세요.</div></a><a class="item" href="r/content-protection/index.html"><div class="itop"><span class="cat">인스타 운영</span><span class="date">2026년 12월 4일</span></div><div class="ititle">내 릴스 퍼간 계정, 이제 인스타가 찾아줘요</div><div class="isum">인스타그램 콘텐츠 보호 기능을 켜는 곳부터, 퍼간 영상이 뜨면 고를 4가지까지 정리했어요.</div></a></div></main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+ b.textContent='복사됐어요';setTimeout(()=>b.textContent='전체 복사',1600);
+}));
+</script>
+</body></html>
