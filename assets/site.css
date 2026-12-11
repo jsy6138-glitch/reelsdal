@@ -70,3 +70,7 @@ h2{font-size:22px;line-height:1.4;margin:44px 0 14px;padding-left:12px;border-le
 .path span{background:var(--yellow);padding:4px 10px;border-radius:10px}
 .path i{font-style:normal;color:var(--brown)}
 .btn{display:inline-block;margin-top:10px;background:var(--yellow);color:var(--ink);font-weight:900;text-decoration:none;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+.cta.biz{background:var(--paper);border:2px solid var(--line);margin-top:14px;justify-content:space-between}
+.biz-btn{flex:none;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none}
+@media (max-width:420px){.cta.biz{flex-direction:column;align-items:flex-start}}
