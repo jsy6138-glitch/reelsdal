@@ -74,3 +74,6 @@ h2{font-size:22px;line-height:1.4;margin:44px 0 14px;padding-left:12px;border-le
 .cta.biz{background:var(--paper);border:2px solid var(--line);margin-top:14px;justify-content:space-between}
 .biz-btn{flex:none;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none}
 @media (max-width:420px){.cta.biz{flex-direction:column;align-items:flex-start}}
+.gh{font-size:20px;margin:28px 0 12px}.gh span{font-size:14px;color:var(--muted);font-weight:500;margin-left:4px}
+.items{display:grid;gap:12px}
+.iget{margin-top:8px;font-size:14px;font-weight:700;color:var(--ink)}
