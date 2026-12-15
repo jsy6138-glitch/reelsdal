@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클로드에 PDF 그냥 올리지 마세요 | 릴스달 자료실</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="클로드는 PDF를 쪽마다 그림과 글자로 같이 읽어서 한도가 빨리 닳아요. 글만 필요할 땐 텍스트로 바꿔 올리는 법과 바로 쓰는 프롬프트를 정리했어요.">
+<meta property="og:title" content="클로드에 PDF 그냥 올리지 마세요 | 릴스달 자료실"><meta property="og:description" content="클로드는 PDF를 쪽마다 그림과 글자로 같이 읽어서 한도가 빨리 닳아요. 글만 필요할 땐 텍스트로 바꿔 올리는 법과 바로 쓰는 프롬프트를 정리했어요.">
+<meta property="og:image" content="../../assets/img/otter-explain.webp">
+<link rel="icon" href="../../assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header class="top"><span class="brand"><img src="../../assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></span>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap">
+<nav class="crumb">릴스달 자료 / AI 툴</nav>
+<h1>클로드에 PDF 그냥 올리지 마세요</h1>
+<p class="summary">클로드는 PDF를 쪽마다 그림과 글자로 같이 읽어서 한도가 빨리 닳아요. 글만 필요할 땐 텍스트로 바꿔 올리는 법과 바로 쓰는 프롬프트를 정리했어요.</p>
+<dl class="meta"><div><dt>분류</dt><dd>AI 툴</dd></div><div><dt>형식</dt><dd>글 · 무료 공개</dd></div><div><dt>기준</dt><dd>2026년 12월 클로드 공식 문서 기준 (방식은 바뀔 수 있어요)</dd></div><div><dt>발행일</dt><dd>2026년 12월 16일</dd></div></dl>
+<div class="lead"><p>클로드에 PDF를 올리면 쪽마다 글자를 뽑고, 그 쪽을 그림으로도 한 번 더 읽어요. 그래서 같은 내용이라도 텍스트로 올릴 때보다 한도를 더 써요.</p><p>표·차트가 중요한 자료가 아니라면, 글만 뽑아서 올리는 게 이득이에요.</p></div>
+<section><h2>PDF를 올리면 생기는 일</h2>
+<div class="cards"><div class="card"><div class="cbody"><div class="cname">글자</div><div class="cmain">쪽마다 글자를 뽑아 읽어요</div><div class="csub">공식 문서 기준 한 쪽에 대략 1,500~3,000토큰</div></div></div><div class="card"><div class="cbody"><div class="cname">그림</div><div class="cmain">같은 쪽을 이미지로도 읽어요</div><div class="csub">그림 몫이 따로 더해져요</div></div></div><div class="card"><div class="cbody"><div class="cname">긴 PDF</div><div class="cmain">100쪽이 넘으면 글만 읽어요</div><div class="csub">claude.ai 기준, 그림·차트는 100쪽 이하에서만 같이 분석</div></div></div></div>
+</section>
+<section><h2>방법 1. 복사해서 붙여넣기 (제일 빠름)</h2>
+<ol class="steps">
+<li><b>PDF 열고 전체 선택</b><p>PDF 뷰어에서 Ctrl+A(맥은 Cmd+A)로 전체 선택해요.</p></li>
+<li><b>복사해서 클로드 입력창에 붙여넣기</b><p>붙여넣은 글이 길면 클로드가 자동으로 첨부 파일처럼 묶어줘요. 그대로 보내면 돼요.</p></li>
+<li><b>질문 붙이기</b><p>아래 프롬프트를 이어서 쓰면 정리가 깔끔해요.</p></li>
+</ol>
+</section>
+<section><h2>방법 2. 복사가 안 되는 PDF (스캔본 포함)</h2>
+<ol class="steps">
+<li><b>구글 드라이브에 PDF 올리기</b><p>drive.google.com 에 PDF를 올려요.</p></li>
+<li><b>Google 문서로 열기</b><p>파일 오른쪽 클릭 → 연결 앱 → Google 문서. 스캔본이어도 글자를 뽑아줘요(글씨가 흐리면 틀릴 수 있어요).</p></li>
+<li><b>텍스트로 저장</b><p>파일 → 다운로드 → 일반 텍스트(.txt). 이 파일을 클로드에 올리면 돼요.</p></li>
+</ol>
+</section>
+<section><h2>바로 쓰는 프롬프트</h2>
+<ol class="steps">
+<li><b>요약</b><p>자료 붙여넣은 뒤 이어서 보내세요.</p><div class="copy"><button type="button">전체 복사</button><pre>위 자료를 5줄로 요약하고, 꼭 기억할 숫자와 날짜만 따로 뽑아줘.</pre></div></li>
+<li><b>회의자료 정리</b><p>회의 전에 빠르게 훑을 때.</p><div class="copy"><button type="button">전체 복사</button><pre>위 자료에서 결정해야 할 것, 담당자, 마감일을 표로 정리해줘. 자료에 없는 내용은 추측하지 말고 &#x27;없음&#x27;이라고 적어줘.</pre></div></li>
+<li><b>여러 자료 비교</b><p>텍스트 파일 두 개 이상 올렸을 때.</p><div class="copy"><button type="button">전체 복사</button><pre>올린 자료들을 비교해서 같은 점 3개, 다른 점 3개를 정리해줘. 각 항목마다 어느 자료에서 나온 건지 적어줘.</pre></div></li>
+</ol>
+</section>
+<section><h2>이럴 땐 PDF 그대로 올리세요</h2>
+<ul class="warn"><li><b>표·차트가 핵심일 때</b> 텍스트로 바꾸면 표 칸이 무너지고 차트는 사라져요.</li><li><b>디자인·도면·손글씨</b> 모양 자체가 정보라서 그림으로 읽어야 해요.</li><li><b>몇 쪽만 필요할 때</b> 필요한 쪽만 따로 PDF로 저장해서 올리면 한도도 아끼고 그림도 살려요.</li></ul>
+</section>
+<section>
+<div class="ok"><b>잘 됐는지 확인하는 법</b><p>정리하면: 글만 필요하면 텍스트로, 표·차트가 중요하면 PDF 그대로.</p></div>
+</section>
+<section class="src"><h2>참고한 자료</h2>
+<p>출처: Claude 공식 문서 &#x27;PDF support&#x27;(platform.claude.com), Claude 도움말 센터(support.claude.com). 2026년 12월 확인.</p>
+</section>
+<aside class="cta"><img src="../../assets/img/otter-explain.webp" alt=""><div><b>도움이 됐다면 저장해 두세요</b><p>새 자료는 인스타그램 <a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a>에서 먼저 알려드려요.</p></div></aside>
+<aside class="cta biz"><div><b>릴스 제작이 필요하신가요?</b><p>이런 릴스를 대신 만들어 드려요. 기획·대본·편집까지 한 번에 맡길 수 있어요.</p></div><a class="biz-btn" href="https://open.kakao.com/o/stxPhGNi" target="_blank" rel="noopener">제작 문의</a></aside>
+</main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+ b.textContent='복사됐어요';setTimeout(()=>b.textContent='전체 복사',1600);
+}));
+</script>
+</body></html>
