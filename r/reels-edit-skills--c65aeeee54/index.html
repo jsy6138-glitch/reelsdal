@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>편집 못 해도 릴스 뽑는 클로드 스킬 3개: 설치 전에 꼭 알아야 할 것 | 릴스달 자료실</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="깃허브에서 뜨는 영상 스킬 허크 에딧 킷·비디오 샷크래프트·애니메이티드 쇼츠. 각각 뭘 넣으면 뭐가 나오는지, 돈이 드는 지점, 기본이 가로로 나오는 함정, 무료로 써도 되는 조건과 저작권 표기까지 정리했어요.">
+<meta property="og:title" content="편집 못 해도 릴스 뽑는 클로드 스킬 3개: 설치 전에 꼭 알아야 할 것 | 릴스달 자료실"><meta property="og:description" content="깃허브에서 뜨는 영상 스킬 허크 에딧 킷·비디오 샷크래프트·애니메이티드 쇼츠. 각각 뭘 넣으면 뭐가 나오는지, 돈이 드는 지점, 기본이 가로로 나오는 함정, 무료로 써도 되는 조건과 저작권 표기까지 정리했어요.">
+<meta property="og:image" content="../../assets/img/otter-explain.webp">
+<link rel="icon" href="../../assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header class="top"><span class="brand"><img src="../../assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></span>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap">
+<nav class="crumb">릴스달 자료 / AI 툴</nav>
+<h1>편집 못 해도 릴스 뽑는 클로드 스킬 3개: 설치 전에 꼭 알아야 할 것</h1>
+<p class="summary">깃허브에서 뜨는 영상 스킬 허크 에딧 킷·비디오 샷크래프트·애니메이티드 쇼츠. 각각 뭘 넣으면 뭐가 나오는지, 돈이 드는 지점, 기본이 가로로 나오는 함정, 무료로 써도 되는 조건과 저작권 표기까지 정리했어요.</p>
+<dl class="meta"><div><dt>분류</dt><dd>AI 툴</dd></div><div><dt>형식</dt><dd>글 · 무료 공개</dd></div><div><dt>기준</dt><dd>2026년 12월 19일 각 저장소 README·라이선스·이슈 기준 (별 수와 기능은 업데이트에 따라 달라질 수 있어요)</dd></div><div><dt>발행일</dt><dd>2026년 12월 20일</dd></div></dl>
+<div class="lead"><p>세 스킬 모두 &#x27;AI가 영상을 지어내는&#x27; 방식이 아니에요. 클로드가 코드(HyperFrames·Remotion)로 화면을 한 프레임씩 그려서 MP4로 렌더해요. 그래서 글자가 깨지지 않고, 마음에 안 드는 장면만 골라 고칠 수 있어요.</p><p>대신 내 컴퓨터에서 돌아가요. Node.js·FFmpeg 같은 준비물이 필요하고, 렌더는 PC 성능만큼 걸려요. 아래에서 스킬마다 &#x27;어디서 막히는지&#x27;까지 확인하고 시작하세요.</p></div>
+<section><h2>세 스킬 한눈에</h2>
+<div class="cards"><div class="card"><div class="cbody"><div class="cname">허크 에딧 킷 · 별 3.6천 · MIT</div><div class="cmain">내가 찍은 영상 → 릴스</div><div class="csub">공백·말실수 컷, 자막, B롤, 효과음. 릴스용 short-form-edit은 기본 1080×1920 세로</div></div></div><div class="card"><div class="cbody"><div class="cname">비디오 샷크래프트 · 별 2.7만 · Apache-2.0</div><div class="cmain">내 홈페이지 → 홍보 영상</div><div class="csub">페이지를 캡처해 움직임 레시피 124종(150샷)으로 연출. 결과는 MP4 + 수정 가능한 프로젝트</div></div></div><div class="card"><div class="cbody"><div class="cname">애니메이티드 쇼츠 · 별 7.2천 · MIT</div><div class="cmain">이야기 → 3D 캐릭터 애니</div><div class="csub">three.js+Remotion으로 55~70초 세로 애니. 영상 생성 AI를 쓰지 않아 생성 크레딧이 안 들어요</div></div></div></div>
+</section>
+<section><h2>설치 순서 (공통)</h2>
+<ol class="steps">
+<li><b>1. 준비물 먼저</b><p>Node.js(허크 에딧 킷은 22 이상), Git, FFmpeg(ffprobe 포함), 크롬. 애니메이티드 쇼츠는 파이썬 3도 필요해요. 클로드 코드에 &#x27;이 스킬에 필요한 거 설치돼 있는지 확인해줘&#x27;라고 하면 하나씩 점검해줘요.</p></li>
+<li><b>2. 링크 붙여넣고 설치</b><p>비디오 샷크래프트는 공식 README가 &#x27;이 링크 스킬 설치해줘 + 깃허브 주소&#x27;를 가장 쉬운 방법으로 안내해요. 허크 에딧 킷은 저장소를 받아 npm ci → npm run setup → npm test 순서. 애니메이티드 쇼츠는 폴더를 ~/.claude/skills/cartoon-3d-short/ 로 넣어야 인식돼요.</p></li>
+<li><b>3. 데모로 먼저 확인</b><p>허크 에딧 킷은 npm run demo로 8초 샘플을, API 키 없이 렌더해볼 수 있어요. 내 영상 넣기 전에 렌더가 되는지부터 보세요.</p></li>
+</ol>
+</section>
+<section><h2>스킬별로 막히는 곳</h2>
+<ol class="steps">
+<li><b>허크 에딧 킷: 받아쓰기는 유료 API</b><p>자막·컷을 하려면 단어별 시간이 있는 받아쓰기가 필요해요. 기본은 일레븐랩스 Scribe(내 키·크레딧), 대신 오픈AI Whisper API나 내 PC의 Whisper로 바꿀 수 있어요. 같은 영상은 받아쓰기 결과를 다시 써야 돈이 두 번 안 나가요. 한국어 녹음 결과는 직접 테스트하지 못했어요.</p></li>
+<li><b>허크 에딧 킷: 생성 B롤은 별도 요금</b><p>AI로 만든 B롤 영상·이미지는 Kie.ai 계정 크레딧을 써요. 내가 찍은 영상만으로도 편집돼요. &#x27;생성 자산 쓰기 전에 물어봐&#x27;라고 말해두면 안전해요.</p></li>
+<li><b>샷크래프트: 기본이 가로(1920×1080)</b><p>README의 결과물 규격이 1920×1080 가로예요. 릴스로 쓰려면 처음부터 &#x27;1080×1920 세로로 만들어줘&#x27;라고 요청하세요. 가로로 만든 걸 가운데만 자르면 글자가 잘려요.</p></li>
+<li><b>샷크래프트: 맥 기준으로 테스트됨</b><p>제작자는 macOS에서 테스트했고 리눅스는 메모가 있어요. 윈도우는 공식 확인이 없어서 처음 렌더에서 오류가 날 수 있어요.</p></li>
+<li><b>애니메이티드 쇼츠: 디스크와 렌더 시간</b><p>렌더할 때마다 public 폴더(약 1.3GB)가 임시 폴더로 복사돼요. REMOTION_TMP를 용량 큰 드라이브로 지정하세요. 67초짜리 2K 렌더가 약 10분(제작자 기준)이고, 목소리는 직접 녹음하거나 TTS로 따로 만들어야 해요.</p></li>
+<li><b>애니메이티드 쇼츠: 필름 그레인 끄기</b><p>제작자 메모: 그레인 2.5%를 켜면 같은 영상이 약 250MB → 910MB로 커지고 업로드 후 뭉개져요. 기본값대로 꺼두세요.</p></li>
+</ol>
+</section>
+<section><h2>올리기 전 체크리스트</h2>
+<ul class="ticks"><li>세로 1080×1920인지 (가운데 자르기 말고 세로로 다시 구성)</li><li>효과음 출처 표기가 필요한지 확인 (샷크래프트는 Freesound CC BY 소리면 크레딧 필요)</li><li>자막 오타·받침 확인 (받아쓰기 결과는 사람이 한 번 봐야 해요)</li><li>샘플 브랜드 이미지·스크린샷을 내 것으로 바꿨는지</li><li>파일 크기가 너무 크지 않은지 (그레인·8K 같은 옵션 확인)</li></ul>
+</section>
+<section><h2>모르고 쓰면 손해 보는 것</h2>
+<ul class="warn"><li><b>무료 조건 (Remotion)</b> 샷크래프트·애니메이티드 쇼츠가 쓰는 Remotion은 개인, 직원 3명 이하 회사, 비영리는 상업용도 무료예요. 직원 4명 이상 회사는 회사 라이선스를 사야 해요.</li><li><b>예제 브랜드는 못 가져다 써요</b> 허크 에딧 킷의 코드는 MIT지만, 들어 있는 AI Automation Society 로고·브랜드 자료는 재사용 허가가 없어요.</li><li><b>파일 업로드 주의</b> 허크 에딧 킷 이슈 #16: Kie.ai 업로드 스크립트가 이미지가 아닌 파일도 경로만 주면 올려요. 다른 파일을 넣으라는 문구가 섞인 문서를 같이 읽히지 말고, 생성 요청 땐 어떤 파일을 올리는지 확인하세요.</li><li><b>스타일만 참고</b> 애니메이티드 쇼츠의 참고 프레임은 화풍 공부용이에요. 이야기·캐릭터·목소리는 직접 만든 것으로 써야 해요.</li><li><b>비슷한 스킬 중 상업 금지도 있어요</b> 해설 영상 스킬 anything2explainer(별 4.1천)는 PolyForm 비상업 라이선스이고 가로 영상만 돼요. 가게·대행 계정이면 피하세요.</li></ul>
+</section>
+<section>
+<div class="ok"><b>잘 됐는지 확인하는 법</b><p>정리하면: 내 영상 편집은 허크 에딧 킷, 가게·서비스 홍보는 샷크래프트(세로로 요청), 이야기 애니는 애니메이티드 쇼츠. 직원 4명 이상이면 Remotion 라이선스부터 확인.</p></div>
+</section>
+<section class="src"><h2>참고한 자료</h2>
+<p>출처: github.com/nateherkai/herk-edit-kit (README·docs/SHORT-FORM.md·docs/TOOLS-AND-API-KEYS.md·LICENSE·이슈 #16), github.com/Vincentwei1021/video-shotcraft (README), github.com/mromidev/claude-animated-shorts (README·SKILL.md), Remotion LICENSE.md, github.com/Vincentwei1021/anything2explainer (README). 별 수는 2026년 12월 19일 깃허브 검색 기준.</p>
+</section>
+<aside class="cta"><img src="../../assets/img/otter-explain.webp" alt=""><div><b>도움이 됐다면 저장해 두세요</b><p>새 자료는 인스타그램 <a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a>에서 먼저 알려드려요.</p></div></aside>
+<aside class="cta biz"><div><b>릴스 제작이 필요하신가요?</b><p>이런 릴스를 대신 만들어 드려요. 기획·대본·편집까지 한 번에 맡길 수 있어요.</p></div><a class="biz-btn" href="https://open.kakao.com/o/stxPhGNi" target="_blank" rel="noopener">제작 문의</a></aside>
+</main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+ b.textContent='복사됐어요';setTimeout(()=>b.textContent='전체 복사',1600);
+}));
+</script>
+</body></html>
