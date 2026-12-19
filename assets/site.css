@@ -42,7 +42,7 @@ h2{font-size:22px;line-height:1.4;margin:44px 0 14px;padding-left:12px;border-le
 .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yellow);font-weight:900;text-align:center;line-height:34px}
 .steps p{margin:4px 0 0}
 .copy{position:relative;margin-top:10px;background:#EFEAE0;border-radius:14px;padding:44px 14px 14px}
-.copy pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.7}
+.copy pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px;line-height:1.7}
 .copy button{position:absolute;top:8px;right:8px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:700 13px "Noto Sans KR",sans-serif;padding:6px 12px;cursor:pointer}
 .ok{background:#E6F2DF;border-radius:16px;padding:14px 16px;margin-top:6px}
 .ok p{margin:4px 0 0}

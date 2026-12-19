@@ -23,6 +23,13 @@
 <section><h2>세 스킬 한눈에</h2>
 <div class="cards"><div class="card"><div class="cbody"><div class="cname">허크 에딧 킷 · 별 3.6천 · MIT</div><div class="cmain">내가 찍은 영상 → 릴스</div><div class="csub">공백·말실수 컷, 자막, B롤, 효과음. 릴스용 short-form-edit은 기본 1080×1920 세로</div></div></div><div class="card"><div class="cbody"><div class="cname">비디오 샷크래프트 · 별 2.7만 · Apache-2.0</div><div class="cmain">내 홈페이지 → 홍보 영상</div><div class="csub">페이지를 캡처해 움직임 레시피 124종(150샷)으로 연출. 결과는 MP4 + 수정 가능한 프로젝트</div></div></div><div class="card"><div class="cbody"><div class="cname">애니메이티드 쇼츠 · 별 7.2천 · MIT</div><div class="cmain">이야기 → 3D 캐릭터 애니</div><div class="csub">three.js+Remotion으로 55~70초 세로 애니. 영상 생성 AI를 쓰지 않아 생성 크레딧이 안 들어요</div></div></div></div>
 </section>
+<section><h2>스킬 링크 (누르면 바로 복사돼요)</h2>
+<ol class="steps">
+<li><b>허크 에딧 킷</b><p>내가 찍은 영상 편집용. 클로드 코드에 링크를 붙여넣고 &#x27;이 스킬 설치해줘&#x27;라고 하면 돼요.</p><div class="copy"><button type="button">링크 복사</button><pre>https://github.com/nateherkai/herk-edit-kit</pre></div></li>
+<li><b>비디오 샷크래프트</b><p>가게·서비스 홍보 영상용. 릴스로 쓸 땐 &#x27;1080×1920 세로로&#x27; 꼭 같이 말하세요.</p><div class="copy"><button type="button">링크 복사</button><pre>https://github.com/Vincentwei1021/video-shotcraft</pre></div></li>
+<li><b>애니메이티드 쇼츠</b><p>3D 캐릭터 이야기 영상용. 설치 폴더 이름은 cartoon-3d-short 로 맞춰야 인식돼요.</p><div class="copy"><button type="button">링크 복사</button><pre>https://github.com/mromidev/claude-animated-shorts</pre></div></li>
+</ol>
+</section>
 <section><h2>설치 순서 (공통)</h2>
 <ol class="steps">
 <li><b>1. 준비물 먼저</b><p>Node.js(허크 에딧 킷은 22 이상), Git, FFmpeg(ffprobe 포함), 크롬. 애니메이티드 쇼츠는 파이썬 3도 필요해요. 클로드 코드에 &#x27;이 스킬에 필요한 거 설치돼 있는지 확인해줘&#x27;라고 하면 하나씩 점검해줘요.</p></li>
@@ -60,10 +67,14 @@
 <p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
 </footer>
 <script>
-document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
- const t=b.parentElement.querySelector('pre').innerText;
- try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
- b.textContent='복사됐어요';setTimeout(()=>b.textContent='전체 복사',1600);
-}));
+document.querySelectorAll('.copy').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre'),lab=b.textContent;
+ const go=async()=>{
+  const t=pre.innerText;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='복사됐어요';setTimeout(()=>b.textContent=lab,1600);
+ };
+ b.addEventListener('click',go);pre.addEventListener('click',go);pre.style.cursor='pointer';
+});
 </script>
 </body></html>

@@ -57,10 +57,14 @@
 <p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
 </footer>
 <script>
-document.querySelectorAll('.copy button').forEach(b=>b.addEventListener('click',async()=>{
- const t=b.parentElement.querySelector('pre').innerText;
- try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
- b.textContent='복사됐어요';setTimeout(()=>b.textContent='전체 복사',1600);
-}));
+document.querySelectorAll('.copy').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre'),lab=b.textContent;
+ const go=async()=>{
+  const t=pre.innerText;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='복사됐어요';setTimeout(()=>b.textContent=lab,1600);
+ };
+ b.addEventListener('click',go);pre.addEventListener('click',go);pre.style.cursor='pointer';
+});
 </script>
 </body></html>
