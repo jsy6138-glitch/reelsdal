@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잘된 릴스, 컷 단위로 뜯어보기: rea-video 실전 정리 | 릴스달 자료실</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="깃허브 별 2만 개 rea-video로 남의 잘된 릴스(또는 내 릴스)를 컷마다 분석하는 법. 설치 문구, 보고서가 중국어로 나오는 문제, 다운받은 영상 정확도 올리는 법, 막히는 지점까지 정리했어요.">
+<meta property="og:title" content="잘된 릴스, 컷 단위로 뜯어보기: rea-video 실전 정리 | 릴스달 자료실"><meta property="og:description" content="깃허브 별 2만 개 rea-video로 남의 잘된 릴스(또는 내 릴스)를 컷마다 분석하는 법. 설치 문구, 보고서가 중국어로 나오는 문제, 다운받은 영상 정확도 올리는 법, 막히는 지점까지 정리했어요.">
+<meta property="og:image" content="../../assets/img/otter-explain.webp">
+<link rel="icon" href="../../assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header class="top"><span class="brand"><img src="../../assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></span>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap">
+<nav class="crumb">릴스달 자료 / AI 툴</nav>
+<h1>잘된 릴스, 컷 단위로 뜯어보기: rea-video 실전 정리</h1>
+<p class="summary">깃허브 별 2만 개 rea-video로 남의 잘된 릴스(또는 내 릴스)를 컷마다 분석하는 법. 설치 문구, 보고서가 중국어로 나오는 문제, 다운받은 영상 정확도 올리는 법, 막히는 지점까지 정리했어요.</p>
+<dl class="meta"><div><dt>분류</dt><dd>AI 툴</dd></div><div><dt>형식</dt><dd>글 · 무료 공개</dd></div><div><dt>기준</dt><dd>2026년 12월 21일 rea-video 저장소 README·docs/en(workflow·cli)·이슈 기준 (별 수와 기능은 업데이트에 따라 달라질 수 있어요)</dd></div><div><dt>발행일</dt><dd>2026년 12월 22일</dd></div></dl>
+<div class="lead"><p>rea-video는 영상을 넣으면 컷마다 &#x27;직접 찍었는지, AI로 만들었는지, 코드(모션그래픽)로 만들었는지&#x27;를 판정하고, 컷 길이·자막 타이밍·음악 BPM·효과음 위치까지 숫자로 뽑아주는 오픈소스예요(Apache-2.0).</p><p>감으로 &#x27;이 릴스 빠르네&#x27; 하던 걸 &#x27;컷 평균 몇 초, 박자에 맞춰 잘랐는지&#x27;로 바꿔서 볼 수 있어요. 남의 영상은 구조와 연출을 배우는 데만 쓰고, 영상·음악·캐릭터를 그대로 가져다 쓰면 안 돼요(README에도 적혀 있어요).</p></div>
+<section><h2>바로 설치하기 (문구 복사 → 클로드 코드에 붙여넣기)</h2>
+<ol class="steps">
+<li><b>클로드 코드부터 열기</b><p>rea-video는 내 PC에서 영상을 분석해요. 클로드 데스크톱 앱 왼쪽 위 Code 탭을 열고 작업 폴더를 고른 뒤 아래 문구를 붙여넣으세요. 일반 채팅창(claude.ai 대화)에서는 설치가 안 돼요.</p><p class="hint">설치 중 &#x27;이 명령 실행할까요?&#x27;라고 물으면 내용을 보고 허용을 눌러 주세요.</p></li>
+<li><b>rea-video 설치 + 첫 분석</b><p>README의 &#x27;빠른 시작&#x27; 문구에, 보고서를 영어로 받는 설정과 파이썬 버전 확인을 더했어요. 영상 경로만 내 파일로 바꿔 주세요.</p><div class="copy"><button type="button">설치 문구 복사</button><pre>https://github.com/JuneYaooo/rea-video 설치해줘. 파이썬 3.10~3.14와 ffmpeg가 있는지 먼저 확인하고(파이썬 3.15는 onnxruntime 때문에 설치가 실패하니 3.12로 진행), 설치가 끝나면 &#x27;rea-video prefs lang en&#x27;으로 보고서 언어를 영어로 바꿔줘. 그다음 이 영상을 뜯어봐줘: (여기에 영상 파일 경로)
+결과는 한국어로 요약해서, 컷 길이·자막 타이밍·BPM·컷이 박자에 맞는지 위주로 알려줘.</pre></div><a class="btn" href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">깃허브에서 보기 ↗</a></li>
+<li><b>플러그인으로 설치하고 싶다면</b><p>클로드 코드 터미널에서 아래 두 줄을 차례로 입력해도 돼요. 이 경우에도 첫 분석 때 클로드가 프로그램(CLI)을 한 번 더 설치해요.</p><div class="copy"><button type="button">명령어 복사</button><pre>claude plugin marketplace add JuneYaooo/rea-video
+claude plugin install rea-video@rea-video</pre></div></li>
+<li><b>설치 끝나면 이렇게 써요</b><p>영상 파일을 작업 폴더에 넣고 &#x27;이 릴스 뜯어봐줘, 결과는 한국어로 요약해줘&#x27;라고 하면 돼요. 내 릴스와 잘된 릴스를 하나씩 뜯어서 &#x27;두 영상의 컷 길이·첫 3초 구성 차이 비교해줘&#x27;라고 하면 바로 고칠 점이 나와요.</p></li>
+</ol>
+</section>
+<section><h2>한눈에 보기</h2>
+<div class="cards"><div class="card"><div class="cbody"><div class="cname">깃허브 별</div><div class="cmain">약 2.1만 · Apache-2.0</div><div class="csub">2026년 10월 29일 공개, 두 달 만에 별 2만 개</div></div></div><div class="card"><div class="cbody"><div class="cname">넣는 것</div><div class="cmain">영상 파일 1개</div><div class="csub">링크가 아니라 내 PC에 있는 파일이에요. 한 번에 한 편씩</div></div></div><div class="card"><div class="cbody"><div class="cname">나오는 것</div><div class="cmain">보고서 + VIDEO.md</div><div class="csub">report.html(사람용), VIDEO.md(AI가 읽는 용), 자막 SRT 내보내기</div></div></div><div class="card"><div class="cbody"><div class="cname">비용</div><div class="cmain">기본 무료·오프라인</div><div class="csub">영상 AI 키(제미나이 등)를 붙이면 그 서비스 요금만 들어요</div></div></div></div>
+</section>
+<section><h2>보고서가 중국어로 나올 때</h2>
+<ol class="steps">
+<li><b>1. 기본값이 중국어예요</b><p>공식 문서에 &#x27;보고서는 기본이 중국어&#x27;라고 적혀 있어요. 보고서 언어는 중국어(zh)와 영어(en) 두 가지뿐이고 한국어는 없어요.</p></li>
+<li><b>2. 영어로 한 번에 바꾸기</b><p>&#x27;rea-video prefs lang en&#x27;을 한 번 실행하면 이후 보고서·안내 문구가 영어로 나와요. 한 번만 바꾸려면 분석할 때 &#x27;--lang en&#x27;을 붙여요.</p><div class="copy"><button type="button">명령어 복사</button><pre>rea-video prefs lang en</pre></div></li>
+<li><b>3. 이미 중국어로 나왔다면</b><p>다시 분석할 필요 없이 &#x27;rea-video apply-review &lt;결과 폴더&gt; --lang en&#x27;으로 보고서 글만 영어로 다시 써요.</p></li>
+<li><b>4. 한국어로 보고 싶을 때</b><p>클로드에게 &#x27;결과를 한국어로 요약해줘&#x27;라고 하세요. 클로드는 결과 폴더의 VIDEO.md를 단계별로 읽기 때문에 토큰도 덜 써요. 영상 속 원래 자막·대사는 영상 언어 그대로 남아요.</p></li>
+<li><b>5. 한국어 자막 읽기</b><p>영상에 박힌 한국어 자막을 정확히 읽게 하려면 분석할 때 &#x27;--ocr-lang ko&#x27;를 붙여 달라고 하세요.</p></li>
+</ol>
+</section>
+<section><h2>모르고 쓰면 손해 보는 것</h2>
+<ul class="warn"><li><b>다운받은 영상은 정확도가 떨어져요</b> 인스타·위챗처럼 플랫폼을 거친 영상은 다시 압축돼서 &#x27;찍었나/AI인가&#x27; 판정 근거(센서 노이즈 등)가 지워져요. 공식 측정에서 도구만 쓰면 88.6%, 이미지를 보는 AI 검토를 더하면 99.6~100%예요. 클로드 코드는 이미지를 볼 수 있어서 애매한 컷은 직접 확인해요. 그러니 가능하면 원본 파일(내 릴스면 편집 전 파일)을 넣으세요.</li><li><b>파이썬 3.15에서는 설치가 실패해요</b> 필요한 onnxruntime이 아직 3.15를 지원하지 않아 설치가 막힌다는 이슈가 있어요. 3.10~3.14(추천 3.12)로 설치하세요. 윈도우는 &#x27;py -3.12 -m pip install ...&#x27;처럼 버전을 지정하면 돼요.</li><li><b>첫 실행은 시간이 좀 걸려요</b> 처음 분석할 때 음성·음악·효과음 분리 모델을 약 216MB 내려받아요. 그다음부터는 30초 영상이 약 1분(영상 AI 없이) 걸려요.</li><li><b>rea-video.com은 공식 사이트가 아니에요</b> 설치 없이 쓰는 온라인 버전(rea-video.com)은 다른 사람이 만든 비공식 유료 사이트예요. 공식 사이트는 reavideo.ai이고, 작성자는 코인을 발행하지 않았다고 공지해요. 이름을 쓴 코인·결제 유도는 사기 주의.</li><li><b>남의 영상은 &#x27;배우기&#x27;만</b> README에도 &#x27;남의 영상·음악·캐릭터·얼굴을 재사용하지 말라&#x27;고 적혀 있어요. 컷 길이·구성·전환 방식 같은 구조만 참고하고, 소재는 내 것으로 만드세요.</li><li><b>Codex에선 검토 단계가 막힐 수 있어요</b> Codex에서 이미지 검토가 차단됐다는 이슈가 있었어요. 클로드 코드로 쓰는 게 무난해요.</li></ul>
+</section>
+<section><h2>잘된 릴스 뜯어볼 때 보는 순서</h2>
+<ul class="ticks"><li>첫 컷 길이와 첫 자막이 뜨는 시각 (훅이 몇 초 안에 끝나는지)</li><li>컷 평균 길이와 가장 긴 컷 (어디서 늘어지는지)</li><li>컷이 음악 박자에 맞는지, BPM</li><li>자막이 몇 줄·몇 초씩 떠 있는지 (SRT로 내보내 내 영상과 비교)</li><li>효과음이 들어간 위치 (전환마다인지, 강조할 때만인지)</li><li>찍은 컷·AI 컷·코드(모션그래픽) 컷 비율 (내가 따라 만들 수 있는 구성인지)</li></ul>
+</section>
+<section>
+<div class="ok"><b>잘 됐는지 확인하는 법</b><p>결과 폴더에 report.html과 VIDEO.md가 생기고, 클로드가 컷마다 &#x27;찍음/AI/코드&#x27;와 시간을 알려주면 제대로 된 거예요.</p></div>
+</section>
+<section class="src"><h2>참고한 자료</h2>
+<p>rea-video 깃허브 저장소 README·docs/en/workflow.md·docs/en/cli.md·eval 결과(2026.12.21 확인), 저장소 이슈(파이썬 3.15 설치 실패, Codex 이미지 검토 차단, 비공식 온라인 버전 안내), stackpicks.dev &#x27;2026년 12월 새 에이전트 스킬&#x27;(12/8 별 수)을 교차 확인해 정리했어요.</p>
+</section>
+<aside class="cta"><img src="../../assets/img/otter-explain.webp" alt=""><div><b>도움이 됐다면 저장해 두세요</b><p>새 자료는 인스타그램 <a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a>에서 먼저 알려드려요.</p></div></aside>
+<aside class="cta biz"><div><b>릴스 제작이 필요하신가요?</b><p>이런 릴스를 대신 만들어 드려요. 기획·대본·편집까지 한 번에 맡길 수 있어요.</p></div><a class="biz-btn" href="https://open.kakao.com/o/stxPhGNi" target="_blank" rel="noopener">제작 문의</a></aside>
+</main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre'),lab=b.textContent;
+ const go=async()=>{
+  const t=pre.innerText;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='복사됐어요';setTimeout(()=>b.textContent=lab,1600);
+ };
+ b.addEventListener('click',go);pre.addEventListener('click',go);pre.style.cursor='pointer';
+});
+</script>
+</body></html>
