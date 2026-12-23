@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&#x27;다시 해줘&#x27;가 클로드 한도를 먹는 이유와 토큰 아끼는 도구 2개 | 릴스달 자료실</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="클로드 코드는 매 턴 지금까지 대화를 통째로 다시 보내요. 같은 작업도 턴 수에 따라 105만 토큰이 차이 나요. /rewind 쓰는 법, 한도 새는 곳 찾는 법, 컨텍스트 모드·포니테일 설치 문구까지 정리했어요.">
+<meta property="og:title" content="&#x27;다시 해줘&#x27;가 클로드 한도를 먹는 이유와 토큰 아끼는 도구 2개 | 릴스달 자료실"><meta property="og:description" content="클로드 코드는 매 턴 지금까지 대화를 통째로 다시 보내요. 같은 작업도 턴 수에 따라 105만 토큰이 차이 나요. /rewind 쓰는 법, 한도 새는 곳 찾는 법, 컨텍스트 모드·포니테일 설치 문구까지 정리했어요.">
+<meta property="og:image" content="../../assets/img/otter-explain.webp">
+<link rel="icon" href="../../assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header class="top"><span class="brand"><img src="../../assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></span>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap">
+<nav class="crumb">릴스달 자료 / AI 툴</nav>
+<h1>&#x27;다시 해줘&#x27;가 클로드 한도를 먹는 이유와 토큰 아끼는 도구 2개</h1>
+<p class="summary">클로드 코드는 매 턴 지금까지 대화를 통째로 다시 보내요. 같은 작업도 턴 수에 따라 105만 토큰이 차이 나요. /rewind 쓰는 법, 한도 새는 곳 찾는 법, 컨텍스트 모드·포니테일 설치 문구까지 정리했어요.</p>
+<dl class="meta"><div><dt>분류</dt><dd>AI 툴</dd></div><div><dt>형식</dt><dd>글 · 무료 공개</dd></div><div><dt>기준</dt><dd>2026년 12월 23일 claude.dev 블로그 &#x27;What a task costs on Opus 5.5&#x27;(앤트로픽 애디 오스마니), context-mode·ponytail 저장소 README와 벤치마크 문서 기준 (별 수와 기능은 업데이트에 따라 달라질 수 있어요)</dd></div><div><dt>발행일</dt><dd>2026년 12월 24일</dd></div></dl>
+<div class="lead"><p>클로드 코드는 매 턴 &#x27;지금까지의 대화&#x27;를 다시 보내요. &#x27;다시 해줘&#x27; 네 글자를 보내도 그동안 읽은 파일, 테스트 결과, 오류 기록이 전부 같이 가요.</p><p>앤트로픽 엔지니어 글의 예시: 대화가 2만에서 12만 토큰으로 커지는 같은 작업을 25턴에 끝내면 입력이 약 175만 토큰, 40턴이면 약 280만 토큰이에요. 대화 크기는 12만을 넘은 적이 없는데도요.</p></div>
+<section><h2>바로 설치하기 (문구 복사 → 클로드 코드에 붙여넣기)</h2>
+<ol class="steps">
+<li><b>클로드 코드부터 열기</b><p>두 도구 모두 클로드 코드 플러그인이에요. 클로드 데스크톱 앱 왼쪽 위 Code 탭을 열고 작업 폴더를 고른 뒤 아래 문구를 붙여넣으세요. 일반 채팅창(claude.ai 대화)에서는 설치가 안 돼요.</p><p class="hint">설치 중 &#x27;이 명령 실행할까요?&#x27;라고 물으면 내용을 보고 허용을 눌러 주세요.</p></li>
+<li><b>컨텍스트 모드 설치</b><p>도구 결과(파일 읽기·웹페이지·로그)를 내 PC에 두고 필요한 부분만 대화에 넣어요. Node 24.15.0 이상이 필요하고, 윈도우는 Git for Windows도 있어야 해요.</p><div class="copy"><button type="button">설치 문구 복사</button><pre>https://github.com/mksglu/context-mode 를 클로드 코드 플러그인으로 설치해줘. 먼저 node -v로 Node가 24.15.0 이상인지 확인하고(윈도우면 Git for Windows가 있는지도), README의 Claude Code 설치 명령 두 줄(claude plugin marketplace add mksglu/context-mode, claude plugin install context-mode@context-mode)로 설치해줘. 끝나면 재시작 후 /ctx-doctor를 실행해서 모든 항목이 PASS인지 알려줘.</pre></div><a class="btn" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">깃허브에서 보기 ↗</a></li>
+<li><b>포니테일 설치</b><p>필요한 코드만 짜게 해서 출력 토큰과 비용을 줄여요. 클로드 코드 입력창에 두 줄을 따로따로 넣어도 돼요.</p><div class="copy"><button type="button">명령어 복사</button><pre>/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</pre></div><a class="btn" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">깃허브에서 보기 ↗</a></li>
+<li><b>설치 끝나면 이렇게 써요</b><p>평소처럼 일을 시키면 둘 다 자동으로 켜져 있어요. 컨텍스트 모드는 작업 뒤 /ctx-stats로 얼마나 아꼈는지 보고, 포니테일은 /ponytail lite·full·ultra로 강도를 바꾸거나 /ponytail off로 꺼요.</p></li>
+</ol>
+</section>
+<section><h2>한눈에 보기</h2>
+<div class="cards"><div class="card"><div class="cbody"><div class="cname">&#x27;다시 해줘&#x27;의 비용</div><div class="cmain">매 턴 대화 전체 재전송</div><div class="csub">같은 작업 25턴 약 175만 vs 40턴 약 280만 토큰 (앤트로픽 블로그 예시)</div></div></div><div class="card"><div class="cbody"><div class="cname">컨텍스트 모드</div><div class="cmain">별 약 4.4만 · 무료</div><div class="csub">디버깅 한 번 약 7만 → 817 토큰 (개발자 측정, 4바이트=1토큰 추정)</div></div></div><div class="card"><div class="cbody"><div class="cname">포니테일</div><div class="cmain">별 약 21.8만 · MIT</div><div class="csub">출력 토큰 -45%, 비용 -26% (개발자 자체 측정, 작업 39개 × 5회)</div></div></div><div class="card"><div class="cbody"><div class="cname">되돌리기</div><div class="cmain">/rewind</div><div class="csub">&#x27;다시 해줘&#x27; 대신 잘못되기 전 턴으로 돌아가기</div></div></div></div>
+</section>
+<section><h2>&#x27;다시 해줘&#x27; 줄이는 순서</h2>
+<ol class="steps">
+<li><b>틀린 방향이면 /rewind</b><p>엉뚱한 파일을 고쳤을 때 &#x27;아니 다시 해줘&#x27;를 쌓으면 잘못된 시도까지 매 턴 다시 보내요. /rewind로 그 전 턴으로 돌아가면 캐시가 살아 있는 동안 이미 저장된 앞부분을 그대로 써요.</p></li>
+<li><b>스스로 검사할 수단 주기</b><p>오스마니가 첫 번째로 권하는 방법이에요. 돌려볼 테스트, 빌드 명령, 확인용 스크립트를 알려주면 내가 결과를 보고 되돌려 보내기 전에 클로드가 직접 틀린 곳을 찾아요.</p></li>
+<li><b>같은 문제에서 두 번 막히면 모델 바꾸기</b><p>추론 강도를 올렸는데도 같은 곳에서 두 번 이상 막히면 더 높은 모델로 바꾸라고 해요. &#x27;세 번째 실패를 기다리지 말라&#x27;는 거예요. 바꾸기 전에 /compact를 먼저 하면 좋아요.</p></li>
+<li><b>관계없는 일은 /clear</b><p>전혀 다른 작업을 시작할 땐 대화를 비우고 시작하세요. 이전 작업 기록을 계속 들고 다니지 않아요.</p></li>
+</ol>
+</section>
+<section><h2>내 한도가 어디서 새는지 찾는 법</h2>
+<ol class="steps">
+<li><b>/usage로 확인</b><p>세션·주간 사용률과 어디에 많이 썼는지 보여줘요.</p></li>
+<li><b>출력이 유난히 많다면</b><p>고친 건 작은데 출력이 많으면 추론 강도가 작업에 비해 높거나, 클로드가 재시도를 반복하고 있다는 신호예요.</p></li>
+<li><b>총입력이 대화 크기의 몇 배라면</b><p>턴이 많이 쌓였다는 뜻이에요. 대화를 되짚어서 같은 일을 되풀이한 대목을 찾아보세요.</p></li>
+<li><b>매 턴 따라가는 것 줄이기</b><p>CLAUDE.md는 매 턴 같이 가니 200줄 아래로(공식 문서 권장). /mcp에서 안 쓰는 서버는 끄기.</p></li>
+<li><b>쉬기 전에 /compact</b><p>구독자는 캐시가 1시간 유지돼요. 오래 쉬고 와서 /compact를 하면 대화 전체를 다시 읽고 써야 하니, 이어갈 긴 작업이면 쉬기 전에 정리하세요. 빠른 모드도 세션 중간이 아니라 시작할 때 켜야 해요.</p></li>
+</ol>
+</section>
+<section><h2>모르고 쓰면 손해 보는 것</h2>
+<ul class="warn"><li><b>포니테일 숫자는 개발자 자체 측정이에요</b> 포니테일 숫자(출력 토큰 -45%, 비용 -26%)는 개발자가 직접 돌린 벤치마크예요. 클로드 코드·Opus 5.5·작업 39개·5회씩 기준이라 내 작업에선 달라질 수 있어요.</li><li><b>사용량 표시줄은 조건이 있어요</b> 포니테일 위쪽 사용량 표시줄(band)은 클로드 코드 2.1.290 이상에서만 보이고, VS Code 채팅창·클라우드 세션에선 안 보여요. /ponytail band로 숨길 수 있어요.</li><li><b>가짜 배포본 조심</b> 포니테일은 DietrichGebert/ponytail(깃허브)이나 @dietrichgebert/ponytail(npm)에서만 받으세요. 개발자가 .exe·.dll은 배포하지 않는다고 밝혔어요.</li><li><b>무료 플러그인과 유료 Gateway는 달라요</b> 컨텍스트 모드 플러그인은 무료지만 &#x27;Context Mode Gateway&#x27;는 별도 계정·구독이 필요한 다른 서비스예요. 헷갈리지 마세요.</li><li><b>817 토큰은 추정치예요</b> 컨텍스트 모드의 7만 → 817 토큰은 바이트 수를 4로 나눈 추정치예요. 결과가 작은 작업일수록 아끼는 폭도 작아요.</li><li><b>무작정 아끼면 더 비쌀 수 있어요</b> 토큰을 아끼려고 추론 강도를 무작정 내리거나 작은 모델만 쓰면, 실패해서 다시 하는 비용이 더 클 수 있어요(앤트로픽 글의 핵심 경고).</li></ul>
+</section>
+<section><h2>이런 분께 특히 맞아요</h2>
+<ul class="ticks"><li>클로드 코드 한도 알림을 자주 보는 분</li><li>같은 수정을 여러 번 다시 시키는 분</li><li>파일·로그·웹페이지를 많이 읽히는 작업을 하는 분</li></ul>
+</section>
+<section>
+<div class="ok"><b>잘 됐는지 확인하는 법</b><p>/ctx-doctor가 모두 PASS이고, 작업 뒤 /ctx-stats에 아낀 양이 나오면 컨텍스트 모드는 제대로 깔린 거예요. 포니테일은 /ponytail을 입력했을 때 현재 강도가 나오면 켜진 거예요.</p></div>
+</section>
+<section class="src"><h2>참고한 자료</h2>
+<p>claude.dev 블로그 &#x27;What a task costs on Opus 5.5&#x27;(앤트로픽 애디 오스마니, 2026.9.25), 요즘IT &#x27;클로드 코드 토큰 한도 아끼는 방법 7가지&#x27;, mksglu/context-mode README·벤치마크(2026.11.1), DietrichGebert/ponytail README·benchmarks/results/2026-10-07-agentic.md를 2026.12.23에 직접 확인해 정리했어요.</p>
+</section>
+<aside class="cta"><img src="../../assets/img/otter-explain.webp" alt=""><div><b>도움이 됐다면 저장해 두세요</b><p>새 자료는 인스타그램 <a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a>에서 먼저 알려드려요.</p></div></aside>
+<aside class="cta biz"><div><b>릴스 제작이 필요하신가요?</b><p>이런 릴스를 대신 만들어 드려요. 기획·대본·편집까지 한 번에 맡길 수 있어요.</p></div><a class="biz-btn" href="https://open.kakao.com/o/stxPhGNi" target="_blank" rel="noopener">제작 문의</a></aside>
+</main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre'),lab=b.textContent;
+ const go=async()=>{
+  const t=pre.innerText;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='복사됐어요';setTimeout(()=>b.textContent=lab,1600);
+ };
+ b.addEventListener('click',go);pre.addEventListener('click',go);pre.style.cursor='pointer';
+});
+</script>
+</body></html>
