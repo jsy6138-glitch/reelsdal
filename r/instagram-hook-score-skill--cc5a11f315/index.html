@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스 훅에 점수 매기는 클로드 스킬: 설치부터 한국어 훅 채점까지 | 릴스달 자료실</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="깃허브 별 1.5만 개의 인스타 운영 스킬 모음(instagram-agent-skill)에서 훅 채점 기능을 직접 돌려 봤어요. 설치 문구, 한국어 훅을 제대로 채점하는 법, 만든 사람이 직접 밝힌 한계까지 정리했어요.">
+<meta property="og:title" content="릴스 훅에 점수 매기는 클로드 스킬: 설치부터 한국어 훅 채점까지 | 릴스달 자료실"><meta property="og:description" content="깃허브 별 1.5만 개의 인스타 운영 스킬 모음(instagram-agent-skill)에서 훅 채점 기능을 직접 돌려 봤어요. 설치 문구, 한국어 훅을 제대로 채점하는 법, 만든 사람이 직접 밝힌 한계까지 정리했어요.">
+<meta property="og:image" content="../../assets/img/otter-explain.webp">
+<link rel="icon" href="../../assets/img/otter-neutral.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<header class="top"><span class="brand"><img src="../../assets/img/otter-neutral.webp" alt="">릴스달 <b>자료실</b></span>
+<a class="ig" href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a></header>
+
+<main class="wrap">
+<nav class="crumb">릴스달 자료 / AI 툴</nav>
+<h1>릴스 훅에 점수 매기는 클로드 스킬: 설치부터 한국어 훅 채점까지</h1>
+<p class="summary">깃허브 별 1.5만 개의 인스타 운영 스킬 모음(instagram-agent-skill)에서 훅 채점 기능을 직접 돌려 봤어요. 설치 문구, 한국어 훅을 제대로 채점하는 법, 만든 사람이 직접 밝힌 한계까지 정리했어요.</p>
+<dl class="meta"><div><dt>분류</dt><dd>AI 툴</dd></div><div><dt>형식</dt><dd>글 · 무료 공개</dd></div><div><dt>기준</dt><dd>Jakeschincariol/instagram-agent-skill README와 hookscore.py 코드를 직접 확인하고 1/1에 우리 훅으로 실행한 결과 기준. 별 수는 1/1 기준 15,018개, MIT 라이선스.</dd></div><div><dt>발행일</dt><dd>2027년 1월 2일</dd></div></dl>
+<div class="lead"><p>릴스 첫마디를 &#x27;안녕하세요&#x27;로 시작하면 이 도구는 100점 만점에 10점도 안 줘요. 인스타 운영용 클로드 스킬 13개를 묶은 저장소인데, 그중 /ig-reel이 훅 후보를 5가지 기준으로 채점해 줘요.</p><p>다만 만능은 아니에요. 만든 사람이 README에 직접 &#x27;약한 훅은 잘 걸러내지만, 잘될 훅을 골라내진 못한다&#x27;고 실측 숫자까지 적어 뒀어요. 그리고 한국어는 제대로 못 읽어요. 그래서 쓰는 순서가 중요해요.</p></div>
+<section><h2>바로 설치하기 (문구 복사 → 클로드 코드에 붙여넣기)</h2>
+<ol class="steps">
+<li><b>클로드 코드부터 열기</b><p>데스크톱 앱의 Code 탭이나 터미널의 클로드 코드에서 설치해야 채점 도구(파이썬 파일)까지 같이 돌아가요. 일반 채팅창에 SKILL.md만 붙여 넣으면 글쓰기는 되지만 점수 계산은 빠져요.</p></li>
+<li><b>설치 문구 붙여넣기</b><p>README에 나온 문구 그대로예요. 붙여 넣으면 클로드가 내려받아 설치하고 /ig-reel이 되는지 확인해요.</p><div class="copy"><button type="button">설치 문구 복사</button><pre>https://github.com/Jakeschincariol/instagram-agent-skill
+
+Install this skill, then confirm /ig-reel works.</pre></div><a class="btn" href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">깃허브에서 보기 ↗</a></li>
+<li><b>플러그인으로 설치하고 싶다면</b><p>클로드 코드에서 아래 두 줄을 차례로 입력해도 돼요.</p><div class="copy"><button type="button">명령어 복사</button><pre>/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent</pre></div></li>
+<li><b>내 말투 파일(voice.md) 채우기</b><p>모든 스킬이 이 파일을 읽어요. 내 릴스 대본 3개를 주고 &#x27;voice.md 써 줘&#x27;라고 하면 클로드가 채워줘요. 만든 사람은 여기에 10분만 쓰라고 권해요.</p></li>
+<li><b>설치 끝나면 이렇게 써요</b><p>/ig-reel 뒤에 릴스 아이디어 한 줄을 쓰면 훅 3개와 점수, 대본, 화면 글, 박자표까지 나와요. 이미 써 둔 훅만 채점하고 싶으면 훅 후보를 줄마다 하나씩 주고 채점해 달라고 하면 돼요.</p></li>
+</ol>
+</section>
+<section><h2>한눈에 보기</h2>
+<div class="cards"><div class="card"><div class="cbody"><div class="cname">저장소</div><div class="cmain">★ 15,018</div><div class="csub">instagram-agent-skill · MIT · 1/1 기준</div></div></div><div class="card"><div class="cbody"><div class="cname">스킬 수</div><div class="cmain">13개</div><div class="csub">훅·캡션·프로필·주간 계획·말투 다듬기 등</div></div></div><div class="card"><div class="cbody"><div class="cname">가입·API 키</div><div class="cmain">필요 없음</div><div class="csub">내 컴퓨터에서만 돌아가요</div></div></div><div class="card"><div class="cbody"><div class="cname">자동 게시</div><div class="cmain">안 해요</div><div class="csub">글만 써주고, 올리는 건 내가</div></div></div></div>
+</section>
+<section><h2>훅 점수는 이렇게 매겨요 (hookscore.py)</h2>
+<ol class="steps">
+<li><b>기준 5개</b><p>길이, 구체성(숫자·이름 같은 구체적인 말), 걸린 것(손해·이득), 앞에 핵심(첫 단어부터 본론인지), 말 걸기(보는 사람을 부르는지). 합쳐서 100점으로 나와요.</p></li>
+<li><b>바로 탈락시키는 문장</b><p>인사(&#x27;Hey guys&#x27;), 영상 소개 멘트(&#x27;today I want to talk&#x27;), &#x27;stop scrolling&#x27; 같은 관심 구걸은 따로 감점 이유가 붙어요.</p></li>
+<li><b>훅 공식 26개</b><p>/ig-reel은 hooks.json에 있는 훅 공식 26개(예: 아무도 안 알려주는 것, 숫자, 반전)로 후보를 만들고 채점해서 순위를 매겨요.</p></li>
+</ol>
+</section>
+<section><h2>우리 훅으로 직접 돌려 본 결과 (1/1)</h2>
+<p>영어로 바꿔서 넣은 결과예요. 왼쪽이 훅, 가운데가 점수, 오른쪽이 도구 판정이에요.</p>
+<div class="picks"><div class="pick"><div class="pa">Hey guys, today I want to talk about reel hooks</div><div class="pb">9.6</div><div class="pc">WEAK · 인사로 시작 감점</div></div><div class="pick"><div class="pa">1 in 2 Gen Z users unfollowed accounts that look AI-made</div><div class="pb">50.6</div><div class="pc">OK</div></div><div class="pick"><div class="pa">Edit reels on your laptop now, Instagram Edits is on Mac</div><div class="pb">50.0</div><div class="pc">OK</div></div><div class="pick"><div class="pa">AI-made reels without a label get pulled from recommendations</div><div class="pb">43.0</div><div class="pc">WEAK · 구체성 부족</div></div><div class="pick"><div class="pa">Stop scrolling if you want more views on Instagram</div><div class="pb">66.4</div><div class="pc">OK인데 &#x27;stop scrolling&#x27; 감점 표시</div></div></div>
+</section>
+<section><h2>쓰기 전에 꼭 알아둘 것</h2>
+<ul class="warn"><li><b>한국어는 그대로 넣으면 안 돼요</b> 채점 코드가 영어 단어만 세요. 한국어 훅을 그대로 넣었더니 &#x27;안녕하세요&#x27;로 시작한 훅도 감점 이유 없이 점수만 낮게 나왔고, 좋은 훅도 전부 WEAK였어요. 훅 후보를 영어로 번역해서 채점하고, 점수 높은 걸 다시 한국어로 다듬는 순서가 맞아요.</li><li><b>대박 훅을 골라주진 못해요</b> 만든 사람이 실제 숏츠 훅 74개로 시험한 결과, 일부러 못 쓴 훅 10개 중 9개는 낮은 점수를 받았지만(AUC 0.83), 같은 사람의 잘된 영상과 안된 영상을 가르는 건 AUC 0.56으로 동전 던지기에 가까웠대요. 약한 훅을 버리는 용도로만 믿으세요.</li><li><b>점수가 높아도 탈락 이유는 따로 봐요</b> 우리 실험에서 &#x27;Stop scrolling…&#x27; 훅이 66.4점으로 제일 높았지만 감점 이유가 붙었어요. 점수 순위만 보지 말고 dealbreaker 줄을 먼저 확인하세요.</li><li><b>인스타 데이터가 아니에요</b> 만든 사람의 시험 데이터는 유튜브 쇼츠 훅이에요. 인스타는 로그인 없이 조회수를 모을 수 없어서라고 README에 밝혀 뒀어요.</li><li><b>자동으로 올려주지 않아요</b> 인스타 약관 때문에 일부러 게시 기능을 넣지 않았대요. 다 쓴 글을 복사해서 직접 올려야 해요.</li></ul>
+</section>
+<section>
+<div class="ok"><b>오늘 바로 해 볼 것</b><p>다음 릴스 훅 후보 3개를 영어로 바꿔 /ig-reel에 채점시키고, 50점 아래거나 감점 이유가 붙은 건 버리세요. 남은 것 중 고르는 건 내 인사이트(시청 유지율)로 판단하세요.</p></div>
+</section>
+<section class="src"><h2>참고한 자료</h2>
+<p>Jakeschincariol/instagram-agent-skill README와 skills/ig-reel/hookscore.py를 직접 읽고, 1/1에 hookscore.py를 우리 훅으로 실행해 정리했어요. 별 수·라이선스는 GitHub 기준.</p>
+<p><a href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">instagram-agent-skill 깃허브</a></p>
+</section>
+<aside class="cta"><img src="../../assets/img/otter-explain.webp" alt=""><div><b>도움이 됐다면 저장해 두세요</b><p>새 자료는 인스타그램 <a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">@reelsdal</a>에서 먼저 알려드려요.</p></div></aside>
+<aside class="cta biz"><div><b>릴스 제작이 필요하신가요?</b><p>이런 릴스를 대신 만들어 드려요. 기획·대본·편집까지 한 번에 맡길 수 있어요.</p></div><a class="biz-btn" href="https://open.kakao.com/o/stxPhGNi" target="_blank" rel="noopener">제작 문의</a></aside>
+</main>
+<footer class="foot">
+<p>릴스달은 덤덤한 직장인 수달이 AI와 인스타 운영 팁을 정리해 드리는 계정이에요.</p>
+<p><a href="https://www.instagram.com/reelsdal/" target="_blank" rel="noopener">인스타그램 @reelsdal</a></p>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre'),lab=b.textContent;
+ const go=async()=>{
+  const t=pre.innerText;
+  try{await navigator.clipboard.writeText(t);}catch(_){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+  b.textContent='복사됐어요';setTimeout(()=>b.textContent=lab,1600);
+ };
+ b.addEventListener('click',go);pre.addEventListener('click',go);pre.style.cursor='pointer';
+});
+</script>
+</body></html>
